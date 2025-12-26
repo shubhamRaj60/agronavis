@@ -1,23 +1,20 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Sprout,
   Globe,
-  ChevronRight,
-  Leaf,
-  BarChart3,
-  Smartphone,
-  ShieldCheck,
   Menu,
   X,
+  BarChart3,
+  ShieldCheck,
+  Smartphone,
   Tractor,
   Droplets,
-  Sun,
 } from "lucide-react";
 import { Button } from "../components/ui/button";
-import { Badge } from "../components/ui/badge";
 import { useNavigate } from "react-router-dom";
 
+// Dashboard UI (abstract version)
 const AbstractDashboard = () => {
   return (
     <motion.div
@@ -41,7 +38,9 @@ const AbstractDashboard = () => {
             <div className="col-span-7 row-span-4 bg-white rounded-lg border border-slate-200 shadow-sm p-6 relative overflow-hidden">
               <div className="flex justify-between mb-4">
                 <div className="h-4 w-32 bg-slate-100 rounded"></div>
-                <Badge variant="secondary">Live Data</Badge>
+                <div className="bg-emerald-200 text-xs p-1 rounded">
+                  Live Data
+                </div>
               </div>
               <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-emerald-50 to-transparent"></div>
               <svg
@@ -87,19 +86,13 @@ const AbstractDashboard = () => {
   );
 };
 
+// Landing Page Component
 const Landing = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [currentLang, setCurrentLang] = useState("EN");
 
   const navigate = useNavigate();
-
-  const languages = [
-    { code: "EN", label: "English" },
-    { code: "HI", label: "Hindi (हिंदी)" },
-    { code: "ES", label: "Spanish (Español)" },
-    { code: "FR", label: "French (Français)" },
-  ];
 
   // Animation Variants
   const fadeInUp = {
@@ -129,8 +122,6 @@ const Landing = () => {
               >
                 Solutions
               </a>
-              <div className="h-4 w-px bg-slate-200"></div>
-              <Button>Get Started</Button>
             </div>
 
             {/* Mobile Menu Toggle */}
@@ -151,8 +142,6 @@ const Landing = () => {
 
       {/* --- Hero Section --- */}
       <section className="relative pt-32 pb-20 lg:pt-48 overflow-hidden">
-        {/* Background Gradients */}
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
             <h1 className="text-5xl lg:text-7xl font-bold tracking-tight text-slate-900 mb-6 max-w-4xl mx-auto leading-[1.1]">
@@ -171,7 +160,7 @@ const Landing = () => {
                 size="lg"
                 variant="default"
                 className="h-12 px-8 text-lg backdrop-blur-sm bg-emerald-500 hover:bg-emerald-700 text-white"
-                onClick={() => navigate("/app/dashboard")}
+                onClick={() => navigate("/app/login")}
               >
                 Get Started
               </Button>
@@ -196,7 +185,7 @@ const Landing = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Large Card Left */}
+            {/* Card for Analytics */}
             <motion.div
               whileHover={{ y: -5 }}
               className="md:col-span-2 bg-slate-50 rounded-3xl p-8 border border-slate-200 relative overflow-hidden group"
@@ -215,13 +204,9 @@ const Landing = () => {
                 </p>
               </div>
               <div className="absolute right-0 bottom-0 w-1/2 h-full bg-gradient-to-l from-white/50 to-transparent"></div>
-              {/* Abstract decorative chart */}
-              <div className="absolute right-[-20px] bottom-[-20px] opacity-10 group-hover:opacity-20 transition-opacity">
-                <BarChart3 className="h-64 w-64 text-emerald-600" />
-              </div>
             </motion.div>
 
-            {/* Tall Card Right */}
+            {/* Crop Doctor */}
             <motion.div
               whileHover={{ y: -5 }}
               className="bg-emerald-900 rounded-3xl p-8 border border-emerald-800 text-white relative overflow-hidden"
@@ -234,10 +219,9 @@ const Landing = () => {
                 Snap a photo of a leaf. Our vision model detects diseases
                 instantly.
               </p>
-              <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-emerald-950/50 to-transparent"></div>
             </motion.div>
 
-            {/* Small Card 1 */}
+            {/* Fleet Management */}
             <motion.div
               whileHover={{ y: -5 }}
               className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm"
@@ -249,7 +233,7 @@ const Landing = () => {
               </p>
             </motion.div>
 
-            {/* Small Card 2 */}
+            {/* Offline Mode */}
             <motion.div
               whileHover={{ y: -5 }}
               className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm"
@@ -260,42 +244,7 @@ const Landing = () => {
                 Works perfectly in fields with zero connectivity.
               </p>
             </motion.div>
-
-            {/* Wide Card Bottom */}
-            <motion.div
-              whileHover={{ y: -5 }}
-              className="md:col-span-1 bg-gradient-to-br from-emerald-50 to-white rounded-3xl p-8 border border-emerald-100"
-            >
-              <Leaf className="h-8 w-8 text-emerald-600 mb-4" />
-              <h3 className="text-lg font-bold text-slate-900">
-                Sustainable Growth
-              </h3>
-              <p className="text-sm text-slate-500 mt-2">
-                Carbon credit calculation built-in.
-              </p>
-            </motion.div>
           </div>
-        </div>
-      </section>
-
-      {/* --- Simple Stats / Trust --- */}
-      <section className="py-20 border-y border-slate-200 bg-slate-50/50">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          {[
-            { label: "Active Farmers", value: "12,000+" },
-            { label: "Acres Managed", value: "450k" },
-            { label: "Data Points", value: "25M+" },
-            { label: "Crop Yield Incr.", value: "30%" },
-          ].map((stat, i) => (
-            <div key={i}>
-              <div className="text-3xl md:text-4xl font-bold text-slate-900 mb-1">
-                {stat.value}
-              </div>
-              <div className="text-sm font-medium text-slate-500 uppercase tracking-wide">
-                {stat.label}
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -313,17 +262,7 @@ const Landing = () => {
             <Button size="lg" className="rounded-full px-8 h-14 text-lg">
               Get Started for Free
             </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="rounded-full px-8 h-14 text-lg"
-            >
-              Talk to Sales
-            </Button>
           </div>
-          <p className="mt-6 text-sm text-slate-400">
-            No credit card required • Cancel anytime
-          </p>
         </div>
       </section>
 
@@ -332,21 +271,8 @@ const Landing = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
-              <div className="bg-emerald-600 p-1.5 rounded-lg">
-                <Sprout className="h-4 w-4 text-white" />
-              </div>
+              <Sprout className="h-4 w-4 text-emerald-600" />
               <span className="font-bold text-slate-900">AgroNavis</span>
-            </div>
-            <div className="flex gap-8 text-sm text-slate-500">
-              <a href="#" className="hover:text-emerald-600">
-                Privacy
-              </a>
-              <a href="#" className="hover:text-emerald-600">
-                Terms
-              </a>
-              <a href="#" className="hover:text-emerald-600">
-                Support
-              </a>
             </div>
             <div className="text-sm text-slate-400">© 2024 AgroNavis Inc.</div>
           </div>
